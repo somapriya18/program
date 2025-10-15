@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arthi J — UI/UX Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0c0c0c;
+      --card: #ffffff;
+      --muted: #b3b3b3;
+      --accent: #ff6b00;
+      --glass: rgba(255, 255, 255, 0.08);
+      --maxw: 1100px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(180deg, #000000, #1a1a1a);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--maxw);
+      background: #111;
+      border-radius: 16px;
+      box-shadow: 0 12px 40px rgba(255, 107, 0, 0.2);
+      overflow: hidden;
+    }
+
+    header {
+      padding: 40px 56px;
+      background: linear-gradient(90deg, #000, #1a1a1a);
+      border-bottom: 2px solid var(--accent);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #ff9f43);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: #000;
+    }
+
+    .brand h1 {
+      font-family: 'Poppins';
+      font-size: 20px;
+      color: #fff;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin-left: 18px;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    nav a:hover { color: var(--accent); }
+
+    nav a.primary {
+      background: var(--accent);
+      color: #000;
+      padding: 8px 14px;
+      border-radius: 8px;
+    }
+
+    /* Hero Section */
+    .hero {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+      padding: 50px 56px;
+      flex-wrap: wrap;
+    }
+
+    .hero-left { flex: 1; }
+
+    .eyebrow {
+      color: var(--accent);
+      text-transform: uppercase;
+      font-size: 13px;
+      letter-spacing: 1px;
+      font-weight: 600;
+    }
+
+    .hero h2 {
+      margin: 12px 0 8px;
+      font-size: 42px;
+      color: #fff;
+      font-family: 'Poppins';
+    }
+
+    .hero p {
+      max-width: 600px;
+      color: #ccc;
+      line-height: 1.6;
+    }
+
+    .cta {
+      margin-top: 20px;
+      display: flex;
+      gap: 12px;
+    }
+
+    .btn {
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #000;
+    }
+
+    .btn-outline {
+      border: 1px solid #444;
+      background: transparent;
+      color: #fff;
+    }
+
+    .btn-outline:hover {
+      background: var(--accent);
+      color: #000;
+    }
+
+    .hero-right {
+      width: 300px;
+    }
+
+    .profile-card {
+      background: #181818;
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 8px 24px rgba(255, 107, 0, 0.15);
+    }
+
+    .profile-photo {
+      width: 100%;
+      height: 240px;
+      border-radius: 8px;
+      background: #222;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ff9f43;
+      font-weight: 700;
+    }
+
+    .profile-meta h3 {
+      margin-top: 12px;
+      color: #fff;
+    }
+
+    .profile-meta p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Main layout */
+    main {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 24px;
+      padding: 40px 56px;
+    }
+
+    .card {
+      background: #181818;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(255, 107, 0, 0.08);
+    }
+
+    h3, h4 { color: var(--accent); margin-bottom: 10px; }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .project {
+      background: #111;
+      border-radius: 10px;
+      padding: 16px;
+      border-left: 3px solid var(--accent);
+    }
+
+    .project h4 { color: #fff; }
+    .project p { color: var(--muted); font-size: 14px; }
+    .proj-tags { font-size: 12px; color: var(--accent); margin-top: 6px; }
+
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill {
+      background: var(--glass);
+      padding: 8px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    footer {
+      padding: 24px 56px;
+      text-align: center;
+      border-top: 1px solid #333;
+      color: #888;
+      font-size: 14px;
+    }
+
+    @media (max-width: 900px) {
+      main { grid-template-columns: 1fr; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .hero { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="nav">
+        <div class="brand">
+          <div class="logo">AJ</div>
+          <h1>Arthi J</h1>
+        </div>
+        <nav>
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+          <a href="#contact" class="primary">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-left">
+        <div class="eyebrow">UI/UX Designer</div>
+        <h2>Hi, I'm <span style="color:var(--accent)">Arthi J</span></h2>
+        <p>I’m passionate about blending technology and design thinking to craft user-friendly, visually engaging, and accessible digital experiences. I love transforming ideas into intuitive interfaces that deliver value and impact.</p>
+        <div class="cta">
+          <button class="btn btn-primary">View Projects</button>
+          <button class="btn btn-outline">Download Resume</button>
+        </div>
+      </div>
+
+      <aside class="hero-right">
+        <div class="profile-card">
+          <div class="profile-photo">Profile Photo</div>
+          <div class="profile-meta">
+            <h3>Arthi J</h3>
+            <p>UI/UX Designer · Aspiring Front-End Developer</p>
+            <p style="margin-top:8px;">📍 Thirupathur<br>✉️ arthijai245@gmail.com</p>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <main>
+      <section>
+        <div class="card" id="projects">
+          <h3>Projects</h3>
+          <div class="projects-grid">
+            <div class="project">
+              <h4>Learnalytic AI – Student Analysis</h4>
+              <p>Built a predictive analytics system to evaluate student performance using academic data and improve learning outcomes.</p>
+              <div class="proj-tags">Python • Data Science • UI Design</div>
+            </div>
+
+            <div class="project">
+              <h4>E-Learning Platform Redesign</h4>
+              <p>Reimagined an e-learning interface to enhance user experience and reduce bounce rate with a modern, responsive layout.</p>
+              <div class="proj-tags">Figma • UX Research • Prototyping</div>
+            </div>
+
+            <div class="project">
+              <h4>Canva Food Layout Design</h4>
+              <p>Created an aesthetic food delivery design focusing on color balance, typography, and alignment for a smooth UI concept.</p>
+              <div class="proj-tags">Canva • Layout Design • UI Principles</div>
+            </div>
+
+            <div class="project">
+              <h4>Internship Projects</h4>
+              <p>Hands-on learning through Python and HTML development projects, strengthening real-time problem-solving skills.</p>
+              <div class="proj-tags">HTML • CSS • Python</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:20px;">
+          <h3>About Me</h3>
+          <p style="color:#ccc;">I’m currently pursuing a B.E. in Computer Science Engineering at PSV College of Engineering and Technology, Krishnagiri. I enjoy designing modern UI concepts, exploring user-centered designs, and front-end development.</p>
+        </div>
+      </section>
+
+      <aside>
+        <div class="card" id="skills">
+          <h4>Technical Skills</h4>
+          <div class="skills-list">
+            <div class="skill">Figma</div>
+            <div class="skill">Adobe XD</div>
+            <div class="skill">Canva</div>
+            <div class="skill">Photoshop</div>
+            <div class="skill">HTML</div>
+            <div class="skill">CSS</div>
+            <div class="skill">JavaScript</div>
+            <div class="skill">React (Basics)</div>
+            <div class="skill">GitHub</div>
+            <div class="skill">VS Code</div>
+            <div class="skill">Power BI</div>
+            <div class="skill">Python (Basics)</div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:20px;">
+          <h4>Education</h4>
+          <p><strong>B.E. Computer Science & Engineering</strong><br>PSV College of Engineering and Technology, Krishnagiri<br>CGPA: 8.03 (2026)</p>
+        </div>
+
+        <div class="card" style="margin-top:20px;" id="contact">
+          <h4>Contact</h4>
+          <p style="color:#ccc;">📞 7904480560<br>📧 arthijai245@gmail.com<br>🔗 <a href="https://www.linkedin.com/in/arthi-jayashankarbb7b082a1" style="color:var(--accent)">LinkedIn</a></p>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      © 2025 Arthi J • Designed with ❤️ using HTML & CSS
+    </footer>
+  </div>
+</body>
+</html>
